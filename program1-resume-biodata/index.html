@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avinash Patil — Resume &amp; Bio-data</title>
+  <meta name="description" content="Resume and bio-data of Avinash Patil (1BO24CS008), B.E. Computer Science student in Bengaluru.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav__brand" href="index.html">
+    <svg class="nav__mark" viewBox="0 0 40 40" data-guilloche="mark" aria-hidden="true"></svg>
+    <span>Avinash Patil</span>
+  </a>
+  <nav class="nav__links" aria-label="Pages">
+    <a href="index.html">Index</a>
+    <a href="resume.html">Resume</a>
+    <a href="biodata.html">Bio-data</a>
+  </nav>
+</header>
+
+<main class="cover">
+  <section class="cover__intro">
+    <p class="kicker rise">Resume &amp; bio-data</p>
+    <h1 class="cover__name rise">Avinash<br>Patil</h1>
+    <p class="cover__lede rise">Computer Science undergraduate in Bengaluru, working toward cloud security,
+      especially identity and access management. Two documents are kept here: a resume for recruiters and a
+      bio-data for forms.</p>
+
+    <ol class="docs">
+      <li class="rise">
+        <a href="resume.html">
+          <span class="docs__no">01</span>
+          <span class="docs__text"><b>Resume</b>Skills on an honest scale, six projects, education and credentials.</span>
+          <span class="docs__go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="rise">
+        <a href="biodata.html">
+          <span class="docs__no">02</span>
+          <span class="docs__text"><b>Bio-data</b>The formal record: particulars, qualification and a signed declaration.</span>
+          <span class="docs__go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="rise">
+        <a href="index.html">
+          <span class="docs__no">03</span>
+          <span class="docs__text"><b>Portfolio</b>1BO24CS008 — project index and lab documentation.</span>
+          <span class="docs__go" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ol>
+  </section>
+
+  <!-- the identity card: pattern, photo, fields and a machine-readable zone like a passport's -->
+  <section class="cover__card rise" aria-label="Identity card">
+    <div class="idcard" id="idcard">
+      <div class="idcard__deco" aria-hidden="true">
+        <svg class="idcard__waves" viewBox="0 0 640 400" preserveAspectRatio="none" data-guilloche="band"></svg>
+        <svg class="idcard__rosette" viewBox="0 0 400 400" data-guilloche="rosette" data-draw></svg>
+      </div>
+
+      <header class="idcard__top">
+        <span>Student identity · Web documents</span>
+        <span>IND · BLR</span>
+      </header>
+
+      <div class="idcard__body">
+        <figure class="idcard__photo">
+          <img src="assets/avinash.jpg" alt="Photograph of Avinash Patil" width="840" height="1089">
+        </figure>
+        <dl class="fields fields--primary">
+          <div><dt>Surname</dt><dd>Patil</dd></div>
+          <div><dt>Given names</dt><dd>Avinash</dd></div>
+          <div class="wide"><dt>Programme</dt><dd>B.E. Computer Science &amp; Engineering</dd></div>
+        </dl>
+        <dl class="fields fields--secondary">
+          <div class="wide"><dt>Institution</dt><dd>Brindavan College of Engineering, Bengaluru</dd></div>
+          <div><dt>USN</dt><dd>1BO24CS008</dd></div>
+          <div><dt>Batch</dt><dd>2024 – 2028</dd></div>
+          <div><dt>Semester</dt><dd>5 of 8</dd></div>
+          <div><dt>Status</dt><dd><i class="dot" aria-hidden="true"></i>Open to internships</dd></div>
+        </dl>
+      </div>
+
+      <div class="mrz" aria-hidden="true">
+
+        <span>P&lt;INDPATIL&lt;&lt;AVINASH&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span>
+        <span>1BO24CS008&lt;BECSE&lt;2024&lt;2028&lt;BRCE&lt;BLR&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Bengaluru · <span id="clock">--:--</span> IST</span>
+  <span>HTML · CSS · jQuery</span>
+  <span>Web Technology Lab (BSL504) · Program 1</span>
+</footer>
+
+<div class="toast" role="status"></div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

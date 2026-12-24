@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bio-data — Avinash Patil (1BO24CS008)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav__brand" href="index.html">
+    <svg class="nav__mark" viewBox="0 0 40 40" data-guilloche="mark" aria-hidden="true"></svg>
+    <span>Avinash Patil</span>
+  </a>
+  <nav class="nav__links" aria-label="Pages">
+    <a href="index.html">Index</a>
+    <a href="resume.html">Resume</a>
+    <a href="biodata.html">Bio-data</a>
+  </nav>
+</header>
+
+<div class="bio">
+  <div class="toolbar no-print">
+    <span>Bio-data · one page</span>
+    <button class="btn js-copy" type="button">Copy as text</button>
+    <button class="btn btn--solid js-print" type="button">Print / Save PDF</button>
+  </div>
+
+  <!-- the sheet is printed on "security paper": a faint rosette sits behind the text -->
+  <main class="sheet rise">
+    <svg class="sheet__watermark" viewBox="0 0 400 400" data-guilloche="rosette" aria-hidden="true"></svg>
+    <svg class="sheet__band" viewBox="0 0 800 24" preserveAspectRatio="none" data-guilloche="band" aria-hidden="true"></svg>
+
+    <header class="sheet__head">
+      <p>Personal record</p>
+      <h1>Bio-data</h1>
+      <p>Avinash Patil · 1BO24CS008</p>
+    </header>
+
+    <div class="bio__top">
+      <section>
+        <h2><span>01</span>Personal particulars</h2>
+        <table class="particulars" id="particulars">
+          <tr><th>Full name</th><td>Avinash Patil</td></tr>
+          <tr><th>USN</th><td>1BO24CS008</td></tr>
+          <tr><th>Course</th><td>Bachelor of Engineering (B.E.)</td></tr>
+          <tr><th>Branch</th><td>Computer Science &amp; Engineering</td></tr>
+          <tr><th>Year / Semester</th><td>3rd year, 5th semester (2026–27)</td></tr>
+          <tr><th>College</th><td>Brindavan College of Engineering, Bengaluru</td></tr>
+          <tr><th>University</th><td>Visvesvaraya Technological University, Belagavi</td></tr>
+          <tr><th>Place</th><td>Bengaluru, Karnataka</td></tr>
+          <tr><th>Area of interest</th><td>Cloud security, identity &amp; access management</td></tr>
+          <tr><th>Career objective</th><td>A cloud security or DevSecOps internship</td></tr>
+        </table>
+      </section>
+      <figure class="photo">
+        <img src="assets/avinash.jpg" alt="Photograph of Avinash Patil" width="840" height="1089">
+        <figcaption>Photograph</figcaption>
+      </figure>
+    </div>
+
+    <section>
+      <h2><span>02</span>Educational qualification</h2>
+      <table class="qual">
+
+<thead><tr><th>Qualification</th><th>Institution</th><th>University</th><th>Year</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Qualification">B.E. (CSE)</td><td data-label="Institution">Brindavan College of Engineering</td><td data-label="University">VTU, Belagavi</td><td data-label="Year">2024–2028</td><td data-label="Status">Pursuing, semester 5</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2><span>03</span>Technical skills</h2>
+      <table class="particulars">
+        <tr><th>Languages &amp; web</th><td>JavaScript, HTML, CSS, Python, SQL</td></tr>
+        <tr><th>Frameworks</th><td>React, Node.js, Express, FastAPI</td></tr>
+        <tr><th>Databases</th><td>MySQL, SQLite</td></tr>
+        <tr><th>Tools &amp; cloud</th><td>Git, GitHub, Vercel, Postman, Linux, AWS (learning)</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2><span>04</span>Projects</h2>
+      <ol class="plain">
+        <li><b>Crunch &amp; Bubbles</b> — restaurant point of sale with an audit-logged MySQL database.</li>
+        <li><b>CipherSelf</b> — privacy exposure checker built for Vibexathon 1.0.</li>
+        <li><b>LifeBridge</b> — emergency action assistant built for PromptWars × TechVerse.</li>
+        <li><b>CodeBeta</b>, <b>Sri Sai POS</b> and a hand-built <b>portfolio</b> website.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2><span>05</span>Certifications &amp; memberships</h2>
+      <ul class="plain">
+        <li>Cybersecurity Job Simulation — Deloitte; Cybersecurity Job Simulation — Forage</li>
+        <li>Threat Landscape 3.0 — FDF; Python for Data Science</li>
+        <li>Member, IEEE</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span>06</span>Contact</h2>
+      <table class="particulars">
+        <tr><th>E-mail</th><td><button class="btn btn--small js-email" type="button">Show e-mail</button></td></tr>
+        <tr><th>USN</th><td>1BO24CS008</td></tr>
+        <tr><th>Location</th><td>Bengaluru, Karnataka</td></tr>
+      </table>
+    </section>
+
+    <section class="declare">
+      <h2><span>07</span>Declaration</h2>
+      <p>I hereby declare that the information furnished above is true to the best of my knowledge and belief.</p>
+      <div class="sign">
+        <dl>
+          <div><dt>Place</dt><dd>Bengaluru</dd></div>
+          <div><dt>Date</dt><dd id="today">—</dd></div>
+        </dl>
+        <div class="sign__seal">
+          <svg viewBox="0 0 120 120" data-guilloche="seal" data-draw aria-hidden="true"></svg>
+          <div>
+            <b>Avinash Patil (1BO24CS008)</b>
+            <small>Self-attested</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="mrz mrz--doc" aria-hidden="true"><span>BIODATA&lt;&lt;PATIL&lt;AVINASH&lt;&lt;1BO24CS008&lt;&lt;BLR&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span></p>
+  </main>
+</div>
+<footer class="foot">
+  <span>Bengaluru · <span id="clock">--:--</span> IST</span>
+  <span>HTML · CSS · jQuery</span>
+  <span>Web Technology Lab (BSL504) · Program 1</span>
+</footer>
+
+<div class="toast" role="status"></div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume — Avinash Patil (1BO24CS008)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav__brand" href="index.html">
+    <svg class="nav__mark" viewBox="0 0 40 40" data-guilloche="mark" aria-hidden="true"></svg>
+    <span>Avinash Patil</span>
+  </a>
+  <nav class="nav__links" aria-label="Pages">
+    <a href="index.html">Index</a>
+    <a href="resume.html">Resume</a>
+    <a href="biodata.html">Bio-data</a>
+  </nav>
+</header>
+
+<div class="resume">
+  <!-- left: who, how to reach, and where the sections are -->
+  <aside class="side rise">
+    <svg class="side__band" viewBox="0 0 300 80" preserveAspectRatio="none" data-guilloche="band" aria-hidden="true"></svg>
+    <img class="side__photo" src="assets/avinash.jpg" alt="Photograph of Avinash Patil" width="840" height="1089">
+    <h1 class="side__name">Avinash Patil</h1>
+    <p class="side__role">1BO24CS008 · B.E. CSE · Cloud security track</p>
+    <dl class="side__facts">
+      <div><dt>Based</dt><dd>Bengaluru, IN</dd></div>
+      <div><dt>Study</dt><dd>Semester 5 of 8</dd></div>
+      <div><dt>Projects</dt><dd>6 shipped</dd></div>
+      <div><dt>Open to</dt><dd>Internships</dd></div>
+    </dl>
+    <div class="side__actions no-print">
+      <button class="btn btn--solid js-email" type="button">Show e-mail</button>
+      <a class="btn" href="biodata.html">Bio-data</a>
+      <a class="btn" href="index.html">Cover</a>
+      <button class="btn js-print" type="button">Print / PDF</button>
+    </div>
+    <p class="print-only">USN: 1BO24CS008 · Brindavan College of Engineering, Bengaluru</p>
+  </aside>
+
+  <nav class="toc no-print" aria-label="Sections">
+    <a href="#profile"><span>01</span>Profile</a>
+    <a href="#skills"><span>02</span>Skills</a>
+    <a href="#projects"><span>03</span>Projects</a>
+    <a href="#education"><span>04</span>Education</a>
+    <a href="#credentials"><span>05</span>Credentials</a>
+    <a href="#next"><span>06</span>Next</a>
+  </nav>
+
+  <!-- right: the resume itself -->
+  <main class="doc">
+    <section class="sec" id="profile">
+      <header class="sec__head"><span class="sec__no">01</span><h2>Profile</h2></header>
+      <p class="lead">Computer Science undergraduate working toward cloud security. I build systems with
+        something worth protecting — transactional integrity, tamper-evident audit trails, privacy-preserving
+        lookups — then go looking for the assumptions I got wrong. Currently working through networking
+        fundamentals and AWS identity.</p>
+    </section>
+
+    <section class="sec" id="skills">
+      <header class="sec__head"><span class="sec__no">02</span><h2>Skills</h2>
+        <p class="sec__aside">Rated by what I have built, not watched</p></header>
+      <div class="filters" role="group" aria-label="Filter skills by level">
+        <button class="chip is-on" type="button" data-filter="all">All</button>
+        <button class="chip" type="button" data-filter="working">Working</button>
+        <button class="chip" type="button" data-filter="practicing">Practicing</button>
+        <button class="chip" type="button" data-filter="learning">Learning</button>
+        <button class="chip" type="button" data-filter="queued">Queued</button>
+      </div>
+      <div class="skill" data-level="working">
+        <div><h3>Backend &amp; databases</h3><p>MySQL · schema design · stored procedures · triggers · Node.js · Express · REST</p></div>
+        <span class="meter" data-value="4"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="skill__level">Working</span>
+      </div>
+      <div class="skill" data-level="working">
+        <div><h3>Frontend</h3><p>React · JavaScript · HTML · CSS · Tailwind · Recharts</p></div>
+        <span class="meter" data-value="4"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="skill__level">Working</span>
+      </div>
+      <div class="skill" data-level="working">
+        <div><h3>Tooling &amp; delivery</h3><p>Git · GitHub · Vercel · Postman · Linux CLI · Figma</p></div>
+        <span class="meter" data-value="4"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="skill__level">Working</span>
+      </div>
+      <div class="skill" data-level="practicing">
+        <div><h3>Security practice</h3><p>Breach intelligence · k-anonymity · secrets handling · audit logging</p></div>
+        <span class="meter" data-value="3"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="skill__level">Practicing</span>
+      </div>
+      <div class="skill" data-level="learning">
+        <div><h3>Cloud &amp; networking</h3><p>AWS core · IAM · S3 · EC2 · TCP/IP · DNS · VPC design</p></div>
+        <span class="meter" data-value="2"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="skill__level">Learning</span>
+      </div>
+      <div class="skill" data-level="queued">
+        <div><h3>Infrastructure as code</h3><p>Docker · Terraform · CI/CD pipelines · policy-as-code</p></div>
+        <span class="meter" data-value="1"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="skill__level">Queued</span>
+      </div>
+      <p class="note">Scale: Queued · Learning · Practicing · Working · Fluent. Fluent is kept for things I have
+        shipped and maintained after they broke; nothing has earned it yet.</p>
+    </section>
+
+    <section class="sec" id="projects">
+      <header class="sec__head"><span class="sec__no">03</span><h2>Projects</h2>
+        <p class="sec__aside">Select a project to open it</p></header>
+
+      <article class="proj">
+        <button class="proj__head" type="button" aria-expanded="false">
+          <span class="proj__name">Crunch &amp; Bubbles<small>Restaurant POS &amp; analytics platform</small></span>
+          <span class="proj__when">Apr–May 2026</span><span class="proj__toggle" aria-hidden="true"></span>
+        </button>
+        <div class="proj__body">
+          <ul>
+            <li>Normalised MySQL schema; bills decoupled from payments for split settlement and first-class refunds; <code>ON DELETE RESTRICT</code> protects financial history.</li>
+            <li>Stored procedures with explicit COMMIT / ROLLBACK for order placement and stock depletion; triggers write JSON snapshots to an immutable audit log.</li>
+            <li>Window functions (RANK, LAG) for peak-hour and per-staff analytics; React 19 dashboard with a live kitchen board.</li>
+          </ul>
+          <p class="proj__meta"><span class="tag">MySQL</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">React 19</span></p>
+        </div>
+      </article>
+
+      <article class="proj">
+        <button class="proj__head" type="button" aria-expanded="false">
+          <span class="proj__name">CipherSelf<small>Personal privacy intelligence · Vibexathon 1.0</small></span>
+          <span class="proj__when">Hackathon</span><span class="proj__toggle" aria-hidden="true"></span>
+        </button>
+        <div class="proj__body">
+          <ul>
+            <li>Breach detection through the XposedOrNot API using a k-anonymity range query — only a hash prefix leaves the device.</li>
+            <li>Composite exposure score (0–100) weighing breach count, recency and data sensitivity, plus an adversary walkthrough.</li>
+          </ul>
+          <p class="proj__meta"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Node.js</span><span class="tag">Groq</span></p>
+        </div>
+      </article>
+
+      <article class="proj">
+        <button class="proj__head" type="button" aria-expanded="false">
+          <span class="proj__name">CodeBeta<small>AI-assisted coding curriculum</small></span>
+          <span class="proj__when">Web app</span><span class="proj__toggle" aria-hidden="true"></span>
+        </button>
+        <div class="proj__body">
+          <ul>
+            <li>All model calls go through a Node.js proxy, so the API key and prompt scaffolding never reach the browser.</li>
+            <li>XP progression and graded challenges, with progress that survives a refresh.</li>
+          </ul>
+          <p class="proj__meta"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Groq API</span></p>
+        </div>
+      </article>
+
+      <article class="proj">
+        <button class="proj__head" type="button" aria-expanded="false">
+          <span class="proj__name">LifeBridge<small>Emergency action assistant · PromptWars × TechVerse</small></span>
+          <span class="proj__when">Hackathon</span><span class="proj__toggle" aria-hidden="true"></span>
+        </button>
+        <div class="proj__body">
+          <ul>
+            <li>A Gemini assessment passes schema validation, evidence checks and fixed safety rules before it becomes an action card.</li>
+            <li>If the model is unavailable, a rule-based safety card still appears; the call-112 button never depends on AI.</li>
+          </ul>
+          <p class="proj__meta"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Gemini</span><span class="tag">Pydantic</span></p>
+        </div>
+      </article>
+
+      <article class="proj">
+        <button class="proj__head" type="button" aria-expanded="false">
+          <span class="proj__name">Sri Sai POS<small>Offline-first retail point of sale</small></span>
+          <span class="proj__when">Desktop app</span><span class="proj__toggle" aria-hidden="true"></span>
+        </button>
+        <div class="proj__body">
+          <ul>
+            <li>Keyboard-first checkout built for a real provision store; each sale is one SQLite transaction.</li>
+            <li>Database access isolated behind validated IPC; receipt printing runs after the sale is saved.</li>
+          </ul>
+          <p class="proj__meta"><span class="tag">Electron</span><span class="tag">React</span><span class="tag">Prisma</span><span class="tag">SQLite</span></p>
+        </div>
+      </article>
+
+      <article class="proj">
+        <button class="proj__head" type="button" aria-expanded="false">
+          <span class="proj__name">Portfolio<small>Hand-built, zero dependencies</small></span>
+          <span class="proj__when">Website</span><span class="proj__toggle" aria-hidden="true"></span>
+        </button>
+        <div class="proj__body">
+          <ul>
+            <li>A single HTML file with self-hosted fonts and no third-party requests; native CSS and SVG motion.</li>
+            <li>Keyboard accessible and aware of reduced-motion settings.</li>
+          </ul>
+          <p class="proj__meta"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="sec" id="education">
+      <header class="sec__head"><span class="sec__no">04</span><h2>Education</h2></header>
+      <div class="edu">
+        <div class="edu__row">
+          <h3>B.E. Computer Science &amp; Engineering</h3>
+          <span class="edu__years">2024 – 2028</span>
+        </div>
+        <p>Brindavan College of Engineering, Bengaluru · Visvesvaraya Technological University, Belagavi</p>
+        <ol class="track" aria-label="Semester 5 of 8 in progress">
+          <li class="done">S1</li><li class="done">S2</li><li class="done">S3</li><li class="done">S4</li>
+          <li class="now">S5<em>Now</em></li><li>S6</li><li>S7</li><li>S8</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="credentials">
+      <header class="sec__head"><span class="sec__no">05</span><h2>Credentials</h2></header>
+      <dl class="creds">
+        <div><dt>Cybersecurity Job Simulation</dt><dd>Deloitte</dd></div>
+        <div><dt>Cybersecurity Job Simulation</dt><dd>Forage</dd></div>
+        <div><dt>Threat Landscape 3.0</dt><dd>FDF</dd></div>
+        <div><dt>Python for Data Science</dt><dd>Certified</dd></div>
+        <div><dt>Member</dt><dd>IEEE</dd></div>
+      </dl>
+    </section>
+
+    <section class="sec" id="next">
+      <header class="sec__head"><span class="sec__no">06</span><h2>Next</h2></header>
+      <div class="next">
+        <div><b>Now</b>Networking fundamentals — TCP/IP, DNS, routing, TLS — then AWS IAM.</div>
+        <div><b>Certifications</b>Cloud Practitioner, then Security+, then AWS Security Specialty.</div>
+        <div><b>Looking for</b>A cloud security or DevSecOps internship.</div>
+      </div>
+    </section>
+
+    <p class="mrz mrz--doc" aria-hidden="true"><span>RESUME&lt;&lt;PATIL&lt;AVINASH&lt;&lt;1BO24CS008&lt;&lt;2026&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span></p>
+  </main>
+</div>
+
+<footer class="foot">
+  <span>Bengaluru · <span id="clock">--:--</span> IST</span>
+  <span>HTML · CSS · jQuery</span>
+  <span>Web Technology Lab (BSL504) · Program 1</span>
+</footer>
+
+<div class="toast" role="status"></div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
