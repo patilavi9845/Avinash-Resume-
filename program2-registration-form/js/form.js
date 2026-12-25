@@ -143,7 +143,138 @@ $(function () {
     }
     updateNote();
     $form.find('.submit').prop('disabled', true).html('Sending&hellip;');
+
+    /* On static GitHub Pages hosts (no PHP runtime), render the entry pass
+       client-side using the same markup and styles as api/register.php.
+       Local PHP servers and Vercel still POST straight to api/register.php. */
+    if (/(^|\.)github\.io$/i.test(window.location.hostname)) {
+      e.preventDefault();
+      renderStaticPass();
+    }
   });
+
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function formatIstNow() {
+    var d = new Date(Date.now() + (330 + new Date().getTimezoneOffset()) * 60000);
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return ('0' + d.getDate()).slice(-2) + ' ' + months[d.getMonth()] + ' ' + d.getFullYear()
+      + ', ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+
+  function formatDob(iso) {
+    var p = iso.split('-');
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var age = Math.floor((EVENT_DAY - new Date(iso)) / (365.25 * 864e5));
+    return p[2] + ' ' + months[parseInt(p[1], 10) - 1] + ' ' + p[0] + ' · age ' + age;
+  }
+
+  function computeHashHex(input, cb) {
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(input)).then(function (buf) {
+        var bytes = new Uint8Array(buf), hex = '';
+        for (var i = 0; i < bytes.length; i++) hex += ('0' + bytes[i].toString(16)).slice(-2);
+        cb(hex);
+      }).catch(function () { cb(fallbackHex(input)); });
+    } else {
+      cb(fallbackHex(input));
+    }
+  }
+
+  function fallbackHex(input) {
+    var h = 2166136261, out = '';
+    for (var round = 0; round < 8; round++) {
+      for (var i = 0; i < input.length; i++) {
+        h ^= input.charCodeAt(i) + round;
+        h = Math.imul(h, 16777619);
+      }
+      out += ('00000000' + (h >>> 0).toString(16)).slice(-8);
+    }
+    return out;
+  }
+
+  function renderStaticPass() {
+    var name = $.trim($('[name=name]').val()).replace(/\s+/g, ' ');
+    var email = $.trim($('[name=email]').val());
+    var phone = $.trim($('[name=phone]').val()).replace(/\D/g, '');
+    var dob = $.trim($('[name=dob]').val());
+    var gender = $('[name=gender]').val();
+    var college = $.trim($('[name=college]').val()).replace(/\s+/g, ' ');
+    var usn = $.trim($('[name=usn]').val()).toUpperCase();
+    var branch = $('[name=branch]').val();
+    var semester = $('[name=semester]').val();
+    var mode = $('input[name=mode]:checked').val();
+    var teamName = $.trim($('[name=team_name]').val());
+    var teamSize = $('[name=team_size]').val();
+    var track = $('input[name=track]:checked').val();
+    var tshirt = $('[name=tshirt]').val();
+    var food = $('input[name=food]:checked').val();
+    var statement = $.trim($('[name=statement]').val());
+    var skills = $('input[name="skills[]"]:checked').map(function () { return this.value; }).get();
+
+    computeHashHex(email + '|' + usn + '|' + Date.now(), function (hash) {
+      var regId = 'BB27-' + hash.slice(0, 4).toUpperCase() + '-' + hash.slice(4, 8).toUpperCase();
+      var x = 0, bars = '';
+      var slice = hash.slice(8, 52);
+      for (var i = 0; i < slice.length; i++) {
+        var n = parseInt(slice[i], 16);
+        var w = 1 + (n % 3);
+        bars += '<rect x="' + x + '" width="' + w + '" height="74"/>';
+        x += w + 1 + Math.floor(n / 8);
+      }
+      var barcode = '<svg class="barcode" viewBox="0 0 ' + x + ' 74" preserveAspectRatio="none" aria-hidden="true">' + bars + '</svg>';
+      var entry = mode === 'Team' ? 'Team \u201C' + escHtml(teamName) + '\u201D of ' + escHtml(teamSize) : 'Solo';
+      var details = [
+        ['E-mail', escHtml(email)],
+        ['Mobile', '+91 ' + phone.slice(0, 5) + ' ' + phone.slice(5)],
+        ['Date of birth', formatDob(dob)],
+        ['Gender', escHtml(gender)],
+        ['Branch', escHtml(branch)],
+        ['Semester', escHtml(semester)],
+        ['Entry', entry],
+        ['T-shirt', escHtml(tshirt)],
+        ['Food', escHtml(food)]
+      ];
+      var detailHtml = details.map(function (row) {
+        return '<div><dt>' + row[0] + '</dt><dd>' + row[1] + '</dd></div>';
+      }).join('');
+      var skillHtml = skills.map(function (s) { return '<li>' + escHtml(s) + '</li>'; }).join('');
+      document.title = 'Entry pass — ' + name;
+      $('body').html(
+        '<div class="result">'
+        + '<div class="result__top">'
+        + '<span>Application received · <b>BUILD/BREAK \'27</b></span>'
+        + '<div class="actions">'
+        + '<button class="btn btn--solid" type="button" onclick="window.print()">Print pass</button>'
+        + '<a class="btn" href="./">New application</a>'
+        + '</div></div>'
+        + '<article class="pass pass--' + track.toLowerCase() + '">'
+        + '<div class="pass__main">'
+        + '<div class="pass__kicker"><span>Entry pass · 13–14 Feb 2027</span><span>Submitted ' + formatIstNow() + ' IST</span></div>'
+        + '<h1 class="pass__name">' + escHtml(name) + '</h1>'
+        + '<p class="pass__sub">' + escHtml(usn) + ' · ' + escHtml(college) + '</p>'
+        + '<span class="pass__track">' + escHtml(track) + ' track</span>'
+        + '<dl class="details">' + detailHtml + '</dl>'
+        + '<ul class="tags" aria-label="Skills">' + skillHtml + '</ul>'
+        + '<blockquote class="quote">' + escHtml(statement).replace(/\n/g, '<br>') + '<footer>Statement of intent</footer></blockquote>'
+        + '</div>'
+        + '<aside class="pass__stub">'
+        + '<span class="stub__label">Registration ID</span>'
+        + '<span class="stub__id">' + regId + '</span>'
+        + barcode
+        + '<p class="stub__small">Gate opens 08:30<br>Bring your college ID<br>Bengaluru</p>'
+        + '<span class="stub__admit">Admit one</span>'
+        + '</aside></article>'
+        + '<p class="result__note">Displayed client-side on GitHub Pages static preview (nothing was stored). The full server-side PHP handler (api/register.php) is included in the repository for PHP/Vercel hosting.</p>'
+        + '</div>'
+      );
+      window.scrollTo(0, 0);
+    });
+  }
 
   /* If the page comes back from the browser cache, re-enable the button */
   $(window).on('pageshow', function () {
